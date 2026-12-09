@@ -211,7 +211,7 @@ a { color: var(--teal-ink); text-underline-offset: 3px; }
 
 /* 숫자로 보는 디어메타 */
 .figures {
-  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter);
 }
 .figures div {
@@ -245,6 +245,7 @@ a { color: var(--teal-ink); text-underline-offset: 3px; }
   .figures div + div { padding-left: 0; border-left: 0; }
   .figures div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--on-deep-line); }
   .figures div:nth-child(n+3) { padding-bottom: 36px; }
+  .figures div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ── 구역 공통 ────────────────────────── */
