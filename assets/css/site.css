@@ -404,6 +404,7 @@ a { color: var(--teal-ink); text-underline-offset: 3px; }
 .work { padding: clamp(72px, 10vw, 128px) 0; background: var(--deep); color: var(--on-deep); }
 .work-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
 .work-top .intro { margin: 20px 0 0; max-width: 24em; color: var(--on-deep-mute); }
+.work-top .intro + .intro { margin-top: 10px; }
 
 .work-lead {
   position: relative; overflow: hidden; padding: clamp(28px, 4vw, 44px);
