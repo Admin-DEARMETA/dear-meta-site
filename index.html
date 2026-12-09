@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261209b">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"(주)디어메타","alternateName":"DEARMETA Corporation","url":"https://dear-meta.com/","logo":"https://dear-meta.com/assets/img/logo.png","email":"Admin@dear-meta.com","foundingDate":"2021-12","address":{"@type":"PostalAddress","streetAddress":"가산디지털1로 186, 12층 1206-1호(가산동, 제이플라츠)","addressLocality":"금천구","addressRegion":"서울특별시","addressCountry":"KR"}}
@@ -127,7 +127,10 @@
       <ul class="feature-row two">
         <li class="feature">
           <div class="feature-media">
-            <img src="/assets/img/art/greymarch-720.webp" srcset="/assets/img/art/greymarch-720.webp 720w, /assets/img/art/greymarch.webp 1280w" sizes="(min-width: 900px) 580px, 80vw" alt="그레이마치 택틱스 타이틀 화면" width="1280" height="720" loading="lazy">
+            <video class="clip" muted loop playsinline preload="none" poster="/assets/video/greymarch-tactics.webp" width="960" height="540" aria-label="그레이마치 택틱스 플레이 영상">
+              <source src="/assets/video/greymarch-tactics.mp4" type="video/mp4">
+            </video>
+            <button class="clip-toggle" type="button" aria-pressed="true" aria-label="영상 재생"></button>
           </div>
           <div class="feature-body">
             <div>
@@ -377,6 +380,19 @@
     var head = document.querySelector('.masthead');
     function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* 게임 플레이 영상: 화면에 보일 때만 재생, 버튼으로 멈춤 · '움직임 줄이기' 설정이면 눌러야 재생 */
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.clip').forEach(function (v) {
+      var btn = v.parentNode.querySelector('.clip-toggle'); var userPaused = !!reduce; var inView = false;
+      function sync() { btn.setAttribute('aria-pressed', String(v.paused)); btn.setAttribute('aria-label', v.paused ? '영상 재생' : '영상 멈추기'); }
+      function apply() { if (inView && !userPaused) { var r = v.play(); if (r && r.catch) r.catch(function () {}); } else v.pause(); }
+      v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+      btn.addEventListener('click', function () { userPaused = !v.paused; apply(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting && es[0].intersectionRatio >= 0.4; apply(); }, { threshold: [0, 0.4, 1] }).observe(v);
+      } else { inView = true; apply(); }
+    });
 
     var hero = document.querySelector('.hero');
     var pause = document.querySelector('.wall-pause');
