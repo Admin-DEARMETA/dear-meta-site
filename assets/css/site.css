@@ -372,6 +372,7 @@ a { color: var(--teal-ink); text-underline-offset: 3px; }
 .launched .genre { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: var(--teal-ink); }
 .launched .desc { margin: 10px 0 16px; font-size: 15px; line-height: 1.6; color: var(--mute); }
 
+@media (min-width: 900px) { .feature-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
 .feature-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 .feature-row.two .feature-body { justify-content: space-between; }
 @media (min-width: 1024px) { .feature-row.two.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
