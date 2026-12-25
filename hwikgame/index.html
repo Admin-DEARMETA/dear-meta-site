@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>휙겜</title>
+<meta name="description" content="위로 휙 넘기면 다음 게임. 안드로이드 앱에서 할 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="휙겜">
+<meta property="og:description" content="위로 휙 넘기면 다음 게임이 나와요">
+<meta property="og:image" content="https://dear-meta.com/hwikgame/icon.png">
+<meta property="og:url" content="https://dear-meta.com/hwikgame/">
+<meta name="theme-color" content="#ffd60a">
+<link rel="icon" href="icon.png">
+<style>
+/* 공개 주소에는 이 안내만 있다. 게임은 앱에서만 열린다 */
+*{box-sizing:border-box}
+html,body{margin:0;background:#ffd60a;color:#141414;font:17px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(28px,env(safe-area-inset-top)) 24px max(16px,env(safe-area-inset-bottom));text-align:center}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:420px}
+.flick{position:relative;width:132px;height:190px;margin-bottom:34px}
+.flick i{position:absolute;inset:0;border-radius:20px;border:4px solid #141414;animation:up 3.6s cubic-bezier(.6,0,.2,1) infinite both}
+.flick i:nth-child(1){background:#2f7bff}
+.flick i:nth-child(2){background:#ff5c4d;animation-delay:-1.2s}
+.flick i:nth-child(3){background:#1fbf75;animation-delay:-2.4s}
+@keyframes up{0%{transform:translateY(26px) scale(.86);opacity:0;z-index:0}16%,33%{transform:none;opacity:1;z-index:1}50%{transform:translateY(-62%) rotate(-7deg);opacity:0;z-index:2}51%,100%{transform:translateY(26px) scale(.86);opacity:0;z-index:0}}
+svg{width:210px;fill:#141414;display:block}
+h1{font-size:23px;line-height:1.35;font-weight:800;margin:14px 0 4px}
+p{margin:0 0 26px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:29px;background:#141414;color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:8px 20px}
+.go[hidden]{display:none}
+footer{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding-top:20px}
+footer a{color:#141414;font-size:14px;min-height:44px;display:flex;align-items:center}
+a:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
+@media (max-height:620px){.flick{width:92px;height:132px;margin-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.flick i{animation:none}.flick i:nth-child(1){transform:rotate(-8deg)}.flick i:nth-child(3){transform:rotate(7deg)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="flick" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg viewBox="0 -735 1842 885" role="img" aria-label="휙겜" xmlns="http://www.w3.org/2000/svg"><path d="M650 -740 632 -628H180L198 -740H330L337 -780H525L518 -740ZM694 -760H882L794 -214H606ZM463 -613Q534 -613 571 -577Q609 -541 599 -483Q590 -425 541 -389Q492 -353 421 -353H303Q232 -353 195 -389Q158 -425 167 -483Q177 -541 225 -577Q274 -613 345 -613ZM410 -468Q418 -468 424 -472Q430 -476 431 -483Q432 -490 428 -494Q423 -498 415 -498H357Q349 -498 343 -494Q336 -490 335 -483Q334 -476 339 -472Q344 -468 352 -468ZM429 -214 424 -181H789L761 -4H573L583 -69H91L109 -181H236L241 -214H94L112 -324H594L576 -214ZM1269 -574Q1232 -464 1144 -407Q1056 -350 946 -350L950 -500Q1007 -500 1045 -525Q1083 -550 1091 -600H986L1010 -750H1302L1284 -637L1283 -630H1323L1344 -760H1522L1456 -350H1278L1299 -480H1254ZM1732 -760 1666 -350H1488L1554 -760ZM980 -313H1662L1612 0H930ZM1446 -135 1452 -178H1146L1140 -135Z"/></svg>
+  <h1>위로 휙 넘기면 다음 게임</h1>
+  <p id="msg">안드로이드 앱에서만 할 수 있어요</p>
+  <a class="go" id="go" hidden></a>
+</main>
+<footer><a href="https://dear-meta.com/">디어메타</a><a href="https://dear-meta.com/terms/">이용약관</a><a href="https://dear-meta.com/privacy/">개인정보처리방침</a></footer>
+<script>
+{
+const S = {"released": false, "package": "com.dearmeta.hwikgame", "url": "https://play.google.com/store/apps/details?id=com.dearmeta.hwikgame"};
+const q = new URLSearchParams(location.search).get('g') || '', g = /^[a-z0-9-]{1,60}$/.test(q) ? q : '';
+const go = document.getElementById('go');
+if (!S.released) document.getElementById('msg').textContent = '곧 구글 플레이에 나와요';
+else {
+  go.hidden = false;
+  if (/Android/i.test(navigator.userAgent)) {
+    // 앱이 있으면 친구가 보낸 그 게임으로 바로, 없으면 플레이 스토어로
+    go.textContent = g ? '앱에서 이 게임 하기' : '앱에서 하기';
+    go.href = 'intent://dear-meta.com/hwikgame/' + (g ? '?g=' + g : '') + '#Intent;scheme=https;package=' + S.package + ';S.browser_fallback_url=' + encodeURIComponent(S.url) + ';end';
+  } else { go.textContent = '구글 플레이에서 보기'; go.href = S.url; }
+}
+}
+</script>
+</body>
+</html>
